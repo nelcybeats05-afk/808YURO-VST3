@@ -1,0 +1,62 @@
+name: Build 808YURO VST3EffektsMax
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            platform: WINDOWS
+            generator: Visual Studio 17 2022
+          - os: macos-14
+            platform: MACOS
+            generator: Xcode
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install NuGet (Windows)
+        if: runner.os == 'Windows'
+        uses: NuGet/setup-nuget@v2
+
+      - name: Configure
+        run: cmake -S . -B build -G "${{ matrix.generator }}" -A ${{ runner.os == 'Windows' && 'x64' || 'arm64' }}
+        if: runner.os == 'Windows'
+
+      - name: Configure (macOS)
+        if: runner.os == 'macOS'
+        run: cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vst3 = Get-ChildItem -Path build -Recurse -Directory -Filter "*.vst3" | Select-Object -First 1
+          if (-not $vst3) { throw "No VST3 bundle found" }
+          New-Item -ItemType Directory -Force -Path package | Out-Null
+          Copy-Item -Recurse $vst3.FullName package/
+          Compress-Archive -Path package/* -DestinationPath "808YURO-VST3-${{ matrix.platform }}.zip"
+
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p package
+          find build -type d -name "*.vst3" -prune -exec cp -R {} package/ \;
+          if [ -d package ]; then ditto -c -k --sequesterRsrc package "808YURO-VST3-${{ matrix.platform }}.zip"; else echo "No VST3 bundle found"; exit 1; fi
+
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: 808YURO-VST3-${{ matrix.platform }}
+          path: 808YURO-VST3-${{ matrix.platform }}.zip
+          if-no-files-found: error
