@@ -1,0 +1,21 @@
+808YURO / VST3EffektsMax — Build und Installation
+
+Diese Projektversion ist für Windows und macOS vorbereitet. Die GitHub-Actions-Datei baut beide Plattformen automatisch.
+
+GitHub:
+1. ZIP entpacken.
+2. Den Inhalt des Ordners in ein GitHub-Repository hochladen.
+3. Auf Actions klicken.
+4. „Build 808YURO VST3EffektsMax“ starten.
+5. Nach erfolgreichem Build das passende Artifact herunterladen.
+
+Windows:
+VST3-Datei nach C:\Program Files\Common Files\VST3\ kopieren.
+
+macOS:
+VST3-Datei nach ~/Library/Audio/Plug-Ins/VST3/ kopieren.
+Optional AU nach ~/Library/Audio/Plug-Ins/Components/.
+
+In FL Studio danach den Plugin Manager öffnen und Plugins neu scannen.
+
+Hinweis: Dieses ZIP enthält den Quellcode. Die fertigen VST3-Dateien werden durch GitHub Actions kompiliert. Der Build muss erfolgreich durchlaufen und anschließend in FL Studio getestet werden.

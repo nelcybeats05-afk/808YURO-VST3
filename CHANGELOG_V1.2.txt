@@ -1,0 +1,10 @@
+808YURO VST3EffektsMax – v1.2 (reference-video UI pass)
+
+- Reworked the plugin skin toward the supplied STUTTER reference: framed neon shell, centered 29YURO mark, large waveform stage, transport/capture controls and three independent FX modules.
+- Added descriptive module labels for Reverb, tempo-synced Delay and Stereo Width.
+- Added live DSP handling for AIRLOCK, WIDE VOID, GLASS LIFT, NIGHT SHIFT and DEEP DIVE so all 16 effect choices have a corresponding host-side effect path.
+- Added stereo Mid/Side width processing.
+- Corrected the UI-to-host effect index mapping to support all 16 presets.
+- Keeps one shared JUCE codebase. GitHub Actions creates separate Windows and universal macOS builds.
+
+Build note: This source package has not been compiled in this environment because the JUCE dependency could not be fetched (network/DNS unavailable). Use the included GitHub Actions workflow to compile and package the native plugins.
