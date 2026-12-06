@@ -1,5 +1,0 @@
-VST3EffektsMax 1.4.3 – Windows x64
-Quellcode, kein kompiliertes Plugin.
-Alle Dateien inklusive .github in das Repository-Hauptverzeichnis hochladen.
-Actions > Build VST3EffektsMax Windows x64 > Run workflow.
-Windows-Build nicht lokal getestet.
